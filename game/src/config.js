@@ -50,8 +50,8 @@ export const CAR = {
   dragQuad: 0.00012,
   /** Off the asphalt: weaker engine, heavier drag, lower top speed. */
   offTrackAccel: 0.42,
-  offTrackDrag: 0.85,
-  offTrackTop: 300,
+  offTrackDrag: 0.7,
+  offTrackTop: 340,
 };
 
 /** The eight cars: name, colour, number and skill (1.0 is par). */

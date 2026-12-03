@@ -7,7 +7,7 @@ import { createRandom } from './random.js';
 import { SCREEN_COUNTDOWN, SCREEN_FINISH, SCREEN_RACE, SCREEN_RESULTS, resetRace, startRace, stepWorld } from './world.js';
 
 const RACE_SECONDS = 38;
-const BATTLE_SECONDS = 75;
+const BATTLE_SECONDS = 58;
 const FINISH_LIMIT_SECONDS = 600;
 
 /** Run the world forward `seconds` with every car on autopilot. */

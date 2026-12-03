@@ -351,6 +351,26 @@ export function createRenderer(canvas) {
     }
     if (player.offTrack && world.screen === SCREEN_RACE) {
       text('OFF TRACK', VIEW_W / 2, VIEW_H - 116, 22, '#ffb703', 'center');
+      // A yellow arrow over the car points back to the asphalt.
+      const cam = state.camera;
+      const sx = (player.x - cam.x) * cam.scale + VIEW_W / 2;
+      const sy = (player.y - cam.y) * cam.scale + VIEW_H / 2;
+      const p = world.track.samples[player.sample];
+      const ang = Math.atan2(p.y - player.y, p.x - player.x);
+      ctx.save();
+      ctx.translate(sx, sy - 52);
+      ctx.rotate(ang);
+      ctx.fillStyle = '#ffd23f';
+      ctx.strokeStyle = '#222831';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(30, 0);
+      ctx.lineTo(14, -9);
+      ctx.lineTo(14, 9);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
     }
   }
 

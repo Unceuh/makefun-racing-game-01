@@ -40,14 +40,14 @@ function buildScenery(track, random) {
   }
   // Tyre stacks guard the outside of the sharpest corners.
   const stacks = [];
-  for (let i = 0; i < track.count; i += 40) {
+  for (let i = 0; i < track.count; i += 80) {
     if (Math.abs(track.curvature[i]) < 0.012) continue;
     const p = track.samples[i];
     const turn = track.curvature[i] > 0 ? 1 : -1;
     const nx = -track.tangents[i].y * turn;
     const ny = track.tangents[i].x * turn;
-    for (let k = 0; k < 3; k += 1) {
-      stacks.push({ x: p.x + nx * (95 + k * 26), y: p.y + ny * (95 + k * 26), r: 16 });
+    for (let k = 0; k < 2; k += 1) {
+      stacks.push({ x: p.x + nx * (100 + k * 30), y: p.y + ny * (100 + k * 30), r: 16 });
     }
   }
   return { palms, stacks };
@@ -106,6 +106,8 @@ export function resetRace(world, random) {
   });
   world.cars[world.cars.length - 1].lateral = 0;
   world.playerIndex = world.cars.length - 1;
+  // Positions from the grid order, so the HUD never shows 0/8.
+  rankCars(world);
   world.screen = SCREEN_TITLE;
   world.countdownMs = 0;
   world.raceMs = 0;
